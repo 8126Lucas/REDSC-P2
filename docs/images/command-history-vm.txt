@@ -1,0 +1,105 @@
+root@vm-redsc:~# history
+    1  apt update && apt install -y curl ca-certificates gnupg lsb-release
+    2  mkdir -p /etc/apt/keyrings
+    3  apt upgrade
+    4  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    5  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg]
+    6  https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+    7  apt update && apt install -y docker-ce docker-ce-cli containerd.io docker-buildxplugin docker-compose-plugin
+    8  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg]
+    9  https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+   10  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+   11  apt update && apt install -y docker-ce docker-ce-cli containerd.io docker-buildxplugin docker-compose-plugin
+   12  apt update && apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   13  systemctl status docker --no-pager
+   14  clear
+   15  docker volume create portainer_data
+   16  docker run -d -p 9000:9000 --name=portainer --restart=always  -v /var/run/docker.sock:/var/run/docker.sock  -v portainer_data:/data portainer/portainer-ce:latest
+   17  docker restart portainer
+   18  docker logs portainer
+   19  clear
+   20  mkdir /opt/app-stack
+   21  cd /opt/app-stack
+   22  nano docker-compose.yml
+   23  clear
+   24  cat docker-compose.yml
+   25  clear
+   26  docker compose up -d
+   27  nano docker-compose.yml
+   28  clear
+   29  cat docker-compose.yml
+   30  clear
+   31  docker compose up -d
+   32  docker compose ps
+   33  docker exec -it web_compose ping db -c 2
+   34  docker compose down
+   35  clear
+   36  curl http://localhost:8080
+   37  clear
+   38  cd ~
+   39  clear
+   40  curl -sfL https://get.k3s.io | SH_K3S_EXEC="--write-kubeconfig-mode 644" sh -
+   41  export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+   42  echo "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml" >> ~/.bashrc
+   43  kubectl get nodes -o wide
+   44  kubectl get pods -n kube-system
+   45  clear
+   46  nano app-demo.yaml
+   47  clear
+   48  cat app-demo.yaml
+   49  clear
+   50  kubectl apply -f app-demo.yaml
+   51  clear
+   52  nano app-demo.yaml
+   53  clear
+   54  cat app-demo.yaml
+   55  clear
+   56  kubectl apply -f app-demo.yaml
+   57  nano app-demo.yaml
+   58  clear
+   59  cat app-demo.yaml
+   60  clear
+   61  kubectl apply -f app-demo.yaml
+   62  nano app-demo.yaml
+   63  clear
+   64  cat app-demo.yaml
+   65  clear
+   66  kubectl apply -f app-demo.yaml
+   67  kubectl get deployments
+   68  kubectl get pods -l app=web-k3s -o wide
+   69  kubectl get svc nginx-nodeport
+   70  POD_NAME=$(kubectl get pods -l app=web-k3s -o jsonpath='{.items[0].metadata.name}')
+   71  echo "A eliminar Pod: $POD_NAME"
+   72  kubectl delete pod $POD_NAME
+   73  kubectl get pods -l app=web-k3s
+   74  curl http://localhost:30080
+   75  clear
+   76  docker info
+   77  clear
+   78  docker network ls
+   79  docker volume ls
+   80  cleart
+   81  clear
+   82  docker container inspect web_bridge
+   83  clear
+   84  kubectl cluster-info
+   85  kubectl get events --sort-by='.metadata.creationTimestamp'
+   86  clear
+   87  kubectl cluster-info
+   88  clear
+   89  kubectl get events --sort-by='.metadata.creationTimestamp'
+   90  clear
+   91  kubectl describe svc nginx-nodeport
+   92  clear
+   93  kubectl logs -l app=web-k3s --tail=20
+   94  clear
+   95  cat app-demo.yaml
+   96  cd /opt/app-stack
+   97  ls
+   98  clear
+   99  cat docker-compose.yaml
+  100  cat docker-compose.yml
+  101  clear
+  102  cd
+  103  history
+root@vm-redsc:~# 

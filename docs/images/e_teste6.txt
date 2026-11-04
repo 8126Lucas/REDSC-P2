@@ -1,0 +1,40 @@
+root@vm-redsc:~# kubectl get events --sort-by='.metadata.creationTimestamp'
+LAST SEEN   TYPE      REASON                              OBJECT                                   MESSAGE
+24m         Normal    CertificateExpirationOK             node/vm-redsc                            Node and Certificate Authority certificates managed by k3s are OK
+24m         Normal    Starting                            node/vm-redsc                            Starting kubelet.
+24m         Normal    NodeHasSufficientMemory             node/vm-redsc                            Node vm-redsc status is now: NodeHasSufficientMemory
+24m         Warning   PossibleMemoryBackedVolumesOnDisk   node/vm-redsc                            The tmpfs noswap option is not supported. Memory-backed volumes (e.g. secrets, emptyDirs, etc.) might be swapped to disk and should no longer be considered secure.
+24m         Normal    NodeHasNoDiskPressure               node/vm-redsc                            Node vm-redsc status is now: NodeHasNoDiskPressure
+24m         Normal    NodeHasSufficientPID                node/vm-redsc                            Node vm-redsc status is now: NodeHasSufficientPID
+24m         Normal    NodeAllocatableEnforced             node/vm-redsc                            Updated Node Allocatable limit across pods
+24m         Normal    NodeReady                           node/vm-redsc                            Node vm-redsc status is now: NodeReady
+24m         Normal    Starting                            node/vm-redsc                            
+24m         Normal    NodePasswordValidationComplete      node/vm-redsc                            Deferred node password secret validation complete
+24m         Normal    RegisteredNode                      node/vm-redsc                            Node vm-redsc event: Registered Node vm-redsc in Controller
+24m         Normal    Synced                              node/vm-redsc                            Node synced successfully
+12m         Normal    Scheduled                           pod/nginx-deployment-7b66d6c8d5-c7jf4    Successfully assigned default/nginx-deployment-7b66d6c8d5-c7jf4 to vm-redsc
+12m         Normal    SuccessfulCreate                    replicaset/nginx-deployment-7b66d6c8d5   Created pod: nginx-deployment-7b66d6c8d5-g62m7
+12m         Normal    ScalingReplicaSet                   deployment/nginx-deployment              Scaled up replica set nginx-deployment-7b66d6c8d5 from 0 to 3
+12m         Normal    Scheduled                           pod/nginx-deployment-7b66d6c8d5-g62m7    Successfully assigned default/nginx-deployment-7b66d6c8d5-g62m7 to vm-redsc
+12m         Normal    Scheduled                           pod/nginx-deployment-7b66d6c8d5-52hls    Successfully assigned default/nginx-deployment-7b66d6c8d5-52hls to vm-redsc
+12m         Normal    SuccessfulCreate                    replicaset/nginx-deployment-7b66d6c8d5   Created pod: nginx-deployment-7b66d6c8d5-c7jf4
+12m         Normal    SuccessfulCreate                    replicaset/nginx-deployment-7b66d6c8d5   Created pod: nginx-deployment-7b66d6c8d5-52hls
+12m         Normal    Pulling                             pod/nginx-deployment-7b66d6c8d5-c7jf4    Pulling image "nginx:1.25"
+12m         Normal    Pulling                             pod/nginx-deployment-7b66d6c8d5-g62m7    Pulling image "nginx:1.25"
+12m         Normal    Pulling                             pod/nginx-deployment-7b66d6c8d5-52hls    Pulling image "nginx:1.25"
+12m         Normal    Created                             pod/nginx-deployment-7b66d6c8d5-52hls    Container created
+12m         Normal    Pulled                              pod/nginx-deployment-7b66d6c8d5-c7jf4    Successfully pulled image "nginx:1.25" in 10.24s (10.24s including waiting). Image size: 71005258 bytes.
+12m         Normal    Pulled                              pod/nginx-deployment-7b66d6c8d5-g62m7    Successfully pulled image "nginx:1.25" in 10.27s (10.27s including waiting). Image size: 71005258 bytes.
+12m         Normal    Pulled                              pod/nginx-deployment-7b66d6c8d5-52hls    Successfully pulled image "nginx:1.25" in 10.437s (10.439s including waiting). Image size: 71005258 bytes.
+12m         Normal    Created                             pod/nginx-deployment-7b66d6c8d5-c7jf4    Container created
+12m         Normal    Started                             pod/nginx-deployment-7b66d6c8d5-g62m7    Container started
+12m         Normal    Created                             pod/nginx-deployment-7b66d6c8d5-g62m7    Container created
+12m         Normal    Started                             pod/nginx-deployment-7b66d6c8d5-c7jf4    Container started
+12m         Normal    Started                             pod/nginx-deployment-7b66d6c8d5-52hls    Container started
+11m         Normal    SuccessfulCreate                    replicaset/nginx-deployment-7b66d6c8d5   Created pod: nginx-deployment-7b66d6c8d5-lnqq9
+11m         Normal    Scheduled                           pod/nginx-deployment-7b66d6c8d5-lnqq9    Successfully assigned default/nginx-deployment-7b66d6c8d5-lnqq9 to vm-redsc
+11m         Normal    Killing                             pod/nginx-deployment-7b66d6c8d5-52hls    Stopping container nginx
+11m         Normal    Started                             pod/nginx-deployment-7b66d6c8d5-lnqq9    Container started
+11m         Normal    Created                             pod/nginx-deployment-7b66d6c8d5-lnqq9    Container created
+11m         Normal    Pulled                              pod/nginx-deployment-7b66d6c8d5-lnqq9    Container image "nginx:1.25" already present on machine and can be accessed by the pod
+root@vm-redsc:~# 

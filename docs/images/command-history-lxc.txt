@@ -1,0 +1,14 @@
+root@root:~# history
+    1  apt update && apt install -y curl ca-certificates gnupg lsb-release
+    2  apt upgrade
+    3  clear
+    4  mkdir -p /etc/apt/keyrings
+    5  curl -fsSl https://download.docker.com/linux/ubuntu/gpg | gpg -dearmor -o /etc/apt/keyrings/docker.gpg
+    6  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg -dearmor -o /etc/apt/keyrings/docker.gpg
+    7  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    8  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+    9  apt update && apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   10  clear
+   11  systemctl status docker --no-pager
+   12  history
+root@root:~# 
